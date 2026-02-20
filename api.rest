@@ -1,0 +1,7 @@
+POST http://localhost:3000/api/analytics/query
+content-type: application/json
+
+{
+  "metricKey": "total_revenue",
+  "dimensionKey": "region"
+}
