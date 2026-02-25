@@ -3,6 +3,8 @@ import {type MetricKey,metric } from '@/lib/semantic/metrics';
 import {type DimentionKey,dimensions} from '@/lib/semantic/dimensions';
 import { NextResponse,NextRequest } from "next/server";
 import { QuerySchema } from '@/lib/schema/order';
+import { timeRanges } from '@/lib/semantic/timeRange';
+import { TimeRangeKey } from '@/lib/types/dashboard';
 
 export async function POST(_req: NextRequest){
     const body = await _req.json();
@@ -12,6 +14,10 @@ export async function POST(_req: NextRequest){
     if(!response.success){
         return NextResponse.json({ error: "Invalid types of Payload" }, { status: 400 });
     }
+
+
+    
+    const startDate = timeRanges[body.timeRangeKey as TimeRangeKey]();
 
     const dimensionDef = dimensions[body.dimensionKey as DimentionKey];
     const metricDef = metric[body.metricKey as MetricKey];
@@ -27,6 +33,11 @@ if (metricDef.model !== dimensionDef.model) {
 
  const result = await prisma.order.groupBy({
         by:[dimensionDef.field],
+        where:{
+            createdAt:{
+                gte:startDate
+            }
+        },
         _sum:{
             [metricDef.field]:true 
         }

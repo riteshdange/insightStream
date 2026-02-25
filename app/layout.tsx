@@ -30,8 +30,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <div className="flex">
 <Sidebar />
         {children}
+        <p>Welcome to AI Chat Section</p>
+        </div>
 
       </body>
     </html>
